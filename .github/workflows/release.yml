@@ -1,0 +1,38 @@
+# Builds the Windows installers (only Windows for now).
+# Runs on every push to a build-* branch, from the Actions tab ("Run workflow"),
+# or when a tag like v0.1.0 is pushed. Download them from the run's Artifacts.
+name: Windows installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['build-*']
+    tags: ['v*']
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - name: Build
+        run: npx tauri build
+      - name: Upload setup.exe (NSIS)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rfboard-windows-setup
+          path: target/release/bundle/nsis/*.exe
+          compression-level: 0
+      - name: Upload MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: rfboard-windows-msi
+          path: target/release/bundle/msi/*.msi
+          compression-level: 0

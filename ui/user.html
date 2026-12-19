@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RFBOARD - User station</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">RFBOARD<span class="role">User station</span></div>
+    <span id="bbsName" class="pill"></span>
+    <span class="pill warn" title="Evaluation build: the BBS and this station talk through a simulated Data2G ARQ link on this computer. No radio is used.">Loopback, no radio</span>
+    <div class="spacer"></div>
+    <span id="timeLeft" class="pill hidden" title="Session time left"></span>
+    <span id="txPill" class="pill hidden"></span>
+    <div id="linkState" class="link-state"></div>
+    <button id="btnConnect" class="primary">Connect</button>
+  </header>
+  <div id="frame"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

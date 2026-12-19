@@ -1,0 +1,15 @@
+{
+  "name": "rfboard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Build tooling only. The app is Rust (src-tauri, crates/) with a plain HTML/JS UI (ui/).",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

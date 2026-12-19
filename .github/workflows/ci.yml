@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Core tests (on-air format, sync, login, simulated link)
+        run: cargo test -p rfboard-core
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: UI scripts parse
+        run: for f in ui/*.js; do node --check "$f"; done
